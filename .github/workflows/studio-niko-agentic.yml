@@ -1,0 +1,28 @@
+name: Studio Niko agentic validation
+on:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      source:
+        description: 'Public source file to repair (optional)'
+        type: string
+      test:
+        description: 'Independent standalone Node regression test (optional)'
+        type: string
+      task:
+        description: 'Explicit repair mission (optional)'
+        type: string
+      consent:
+        description: 'Authorize selected public source transfer to free AI'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  chain:
+    uses: Nikoju1977/AutoCoder-Studio-Niko/.github/workflows/studio-niko-chain.yml@3588d277d4728e213971abc188881f30e07caecf
+    with:
+      source: ${{ inputs.source || '' }}
+      test: ${{ inputs.test || '' }}
+      task: ${{ inputs.task || '' }}
+      consent: ${{ inputs.consent || false }}
