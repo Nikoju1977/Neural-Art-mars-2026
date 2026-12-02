@@ -158,7 +158,12 @@
       .ios-webkit #camera-preview { bottom:calc(105px + env(safe-area-inset-bottom)); }
     }
     @media(prefers-reduced-motion:reduce) { *,*::before,*::after { transition:none!important; animation:none!important; } }
-  </style>
+  
+/* Studio Niko Cinematic System v2 — native CSS */
+:root{--sn-bg:#07131c;--sn-panel:#10232e;--sn-line:#345261;--sn-text:#f2f7f7;--sn-muted:#adbec7;--sn-accent:#80e4d9;--sn-gold:#e9bf7b;--sn-radius:16px}
+:root{--bg:var(--sn-bg);--border:var(--sn-line);--text:var(--sn-text)}#hud{background:linear-gradient(145deg,#10232ef5,#07131cf2);border-color:var(--sn-line);backdrop-filter:none;border-radius:var(--sn-radius)}h1 span{color:var(--sn-gold)}.subtitle{color:var(--sn-muted)}button.action:not(.danger):not(.primary){background:var(--sn-panel);border-color:var(--sn-line)}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline-color:var(--sn-gold)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}button:focus-visible{transition:none}}
+</style>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/exporters/GLTFExporter.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/webxr/ARButton.js"></script>
